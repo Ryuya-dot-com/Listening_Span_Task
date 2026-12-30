@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <title>Listening Span Task</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stimuli.js"></script>
+  <script defer src="task.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="excel.js"></script>
+  <script defer src="strings.js"></script>
+  <script defer src="audio/clips.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 5a1 1 0 0 1 1.5-.85l12 7a1 1 0 0 1 0 1.7l-12 7A1 1 0 0 1 6 19z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9v6m4-10v14m4-17v20m4-15v10m4-12v14m4-10v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img alt="" src="mark.svg" width="36" height="36">Working Memory</div>
+      <div id="language" role="group" aria-label="教示言語 / Instructions">
+        <button type="button" lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" lang="en" aria-pressed="false">English</button>
+      </div>
+      <span id="phase" hidden></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>JavaScriptを有効にしてください。Please enable JavaScript.</noscript>
+    <section id="home">
+      <div class="setup">
+        <h1>Listening Span Task</h1>
+        <p class="lead" data-text="lead"></p>
+        <div class="facts">
+          <span><svg aria-hidden="true"><use href="#clock"/></svg><span data-text="duration"></span></span>
+          <span><svg aria-hidden="true"><use href="#layers"/></svg><span data-text="length"></span></span>
+        </div>
+        <form id="setup" autocomplete="off">
+          <div class="info">
+            <div><label for="pid" data-text="id"></label>
+              <div class="field">
+                <input id="pid" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}" spellcheck="false" autocapitalize="off" aria-describedby="help">
+                <button type="button" id="generate"><svg aria-hidden="true"><use href="#refresh"/></svg></button>
+              </div>
+            </div>
+            <div><label for="pname" data-text="name"></label>
+              <div class="field"><input id="pname" maxlength="40" spellcheck="false" aria-describedby="help"></div>
+            </div>
+          </div>
+          <small id="help" data-text="help"></small>
+        </form>
+      </div>
+      <aside class="sound-card">
+        <h2><svg aria-hidden="true"><use href="#sound"/></svg><span data-text="checkTitle"></span></h2>
+        <svg viewBox="0 0 400 164" class="phones" aria-hidden="true">
+          <circle cx="200" cy="82" r="78" fill="#ffffff0b" stroke="#ffffff20"/>
+          <circle cx="200" cy="82" r="65" fill="#ffffff0a" stroke="#ffffff1a"/>
+          <g stroke-width="4" stroke="#9bf6e0" id="waves"></g>
+          <g stroke-width="8" stroke="white">
+            <path d="M154 96V77a46 46 0 0 1 92 0v19"/>
+            <rect x="151" y="81" width="21" height="40" rx="9" fill="#305ad9"/>
+            <rect x="228" y="81" width="21" height="40" rx="9" fill="#305ad9"/>
+          </g>
+          <path d="M186 95v10m7-18v26m7-34v42m7-32v22m7-17v12" stroke="#9bf6e0" stroke-width="4"/>
+        </svg>
+        <button id="check" type="button" disabled><svg aria-hidden="true"><use href="#play"/></svg><span>音声を準備中…</span></button>
+        <p id="checkStatus" role="status"></p>
+      </aside>
+      <div class="proceed">
+        <button id="btnContinue" form="setup" class="primary" disabled><span data-text="proceed"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <small id="requirement" data-text="requirement"></small>
+      </div>
+    </section>
+    <section id="stage" hidden tabindex="-1"></section>
+  </main>
+  <footer class="wrap"><svg aria-hidden="true"><use href="#lock"/></svg><span data-text="privacy"></span></footer>
+</body>
+</html>
